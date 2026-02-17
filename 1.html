@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Java Collection Framework - Horizontal Tree</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+
+    .legend {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .legend span {
+      display: inline-block;
+      margin: 0 10px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .interface { background-color: #3498db; color: white; }
+    .class { background-color: #2ecc71; color: white; }
+    .legacy { background-color: #e74c3c; color: white; }
+
+    .tree {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-left: 40px;
+    }
+
+    .node {
+      white-space: nowrap;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 6px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .node:hover {
+      transform: scale(1.05);
+    }
+
+    .interface { border-left: 5px solid #2980b9; }
+    .class { border-left: 5px solid #27ae60; }
+    .legacy { border-left: 5px solid #c0392b; }
+
+    .branch {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-left: 30px;
+      position: relative;
+    }
+
+    .branch::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -20px;
+      width: 20px;
+      height: 100%;
+      border-left: 2px dashed #ccc;
+    }
+
+    .collapsible::after {
+      content: '▼';
+      font-size: 10px;
+      margin-left: 5px;
+    }
+
+    .collapsed::after {
+      content: '►';
+    }
+
+    .branch.collapsed > .branch {
+      display: none;
+    }
+
+    .note {
+      font-size: 13px;
+      margin-top: 4px;
+      color: #555;
+    }
+
+    @media print {
+      .tree {
+        overflow: visible;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Java Collection Framework - Interactive Tree (Horizontal)</h1>
+
+<div class="legend">
+  <span class="interface">Interface</span>
+  <span class="class">Class</span>
+  <span class="legacy">Legacy Class</span>
+</div>
+
+<div class="tree">
+
+  <div class="branch">
+    <div class="node interface collapsible" onclick="toggle(this)">Collection&lt;E&gt; (Interface)
+      <div class="note">Base interface for List, Set, Queue</div>
+    </div>
+
+    <!-- List -->
+    <div class="branch">
+      <div class="node interface collapsible" onclick="toggle(this)">List&lt;E&gt; (Interface)
+        <div class="note">Ordered, Allows duplicates</div>
+      </div>
+      <div class="branch">
+        <div class="node class">ArrayList&lt;E&gt; (Class)
+          <div class="note">Dynamic array, fast access, slow insertion</div>
+        </div>
+        <div class="node class">LinkedList&lt;E&gt; (Class)
+          <div class="note">Doubly-linked, implements Deque</div>
+        </div>
+        <div class="node legacy collapsible" onclick="toggle(this)">Vector&lt;E&gt; (Class)
+          <div class="note">Synchronized, legacy</div>
+        </div>
+        <div class="branch">
+          <div class="node legacy">Stack&lt;E&gt; (Class)
+            <div class="note">LIFO stack, subclass of Vector</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Set -->
+    <div class="branch">
+      <div class="node interface collapsible" onclick="toggle(this)">Set&lt;E&gt; (Interface)
+        <div class="note">No duplicates, unordered</div>
+      </div>
+      <div class="branch">
+        <div class="node class">HashSet&lt;E&gt;
+          <div class="note">Backed by HashMap, constant-time ops</div>
+        </div>
+        <div class="node class">LinkedHashSet&lt;E&gt;
+          <div class="note">Maintains insertion order</div>
+        </div>
+        <div class="node interface collapsible" onclick="toggle(this)">SortedSet&lt;E&gt;
+          <div class="note">Sorted set interface</div>
+        </div>
+        <div class="branch">
+          <div class="node interface collapsible" onclick="toggle(this)">NavigableSet&lt;E&gt;
+            <div class="note">Range-viewed sorted set</div>
+          </div>
+          <div class="branch">
+            <div class="node class">TreeSet&lt;E&gt;
+              <div class="note">Red-Black Tree, ascending order</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Queue -->
+    <div class="branch">
+      <div class="node interface collapsible" onclick="toggle(this)">Queue&lt;E&gt; (Interface)
+        <div class="note">Processing elements in order</div>
+      </div>
+      <div class="branch">
+        <div class="node class">PriorityQueue&lt;E&gt;
+          <div class="note">Min-heap, not thread-safe</div>
+        </div>
+        <div class="node interface collapsible" onclick="toggle(this)">Deque&lt;E&gt;
+          <div class="note">Double-ended queue</div>
+        </div>
+        <div class="branch">
+          <div class="node class">ArrayDeque&lt;E&gt;
+            <div class="note">LIFO + FIFO, resizable array</div>
+          </div>
+          <div class="node class">LinkedList&lt;E&gt; (also in List)
+            <div class="note">Implements Deque too</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="branch">
+    <div class="node interface collapsible" onclick="toggle(this)">Map&lt;K, V&gt; (Interface)
+      <div class="note">Key-value store, no duplicate keys</div>
+    </div>
+    <div class="branch">
+      <div class="node class">HashMap&lt;K, V&gt;
+        <div class="note">Unordered, one null key</div>
+      </div>
+      <div class="node class">LinkedHashMap&lt;K, V&gt;
+        <div class="note">Maintains insertion order</div>
+      </div>
+      <div class="node interface collapsible" onclick="toggle(this)">SortedMap&lt;K, V&gt;
+        <div class="note">Sorted keys</div>
+      </div>
+      <div class="branch">
+        <div class="node interface collapsible" onclick="toggle(this)">NavigableMap&lt;K, V&gt;
+          <div class="note">Enhanced sorted map</div>
+        </div>
+        <div class="branch">
+          <div class="node class">TreeMap&lt;K, V&gt;
+            <div class="note">Red-Black Tree, no null key</div>
+          </div>
+        </div>
+      </div>
+      <div class="node legacy">Hashtable&lt;K, V&gt;
+        <div class="note">Synchronized legacy map</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collections utility -->
+  <div class="branch">
+    <div class="node class">Collections (Utility Class)
+      <div class="note">Static methods: sort(), reverse(), shuffle(), etc.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('collapsed');
+    const next = el.nextElementSibling;
+    if (next && next.classList.contains('branch')) {
+      next.classList.toggle('collapsed');
+    }
+  }
+</script>
+
+</body>
+</html>
